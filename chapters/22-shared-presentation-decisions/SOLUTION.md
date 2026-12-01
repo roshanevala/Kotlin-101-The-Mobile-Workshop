@@ -47,6 +47,6 @@ With the reference business rules, `plan("Kotlin", 1)` accepts the lower limit a
 
 The header's Swift name for the draft edit is `editMinutes(text:)`. The Swift backing passes the raw string there and reads `snapshot` afterward. The planner method returns a nullable session. The Swift adapter handles the imported optional before displaying a result. Pinpointing these calls in the generated header ties the decision to the framework the app actually imports. [Swift backing](../../mobile/iosApp/Sources/PlannerDraft.swift) · [Reference adapter](../../mobile/iosApp/Solution/SharedPlanAdapter.swift)
 
-This completes Part 5. The next part opens with HTTP and serialization. [Course roadmap](../../docs/CURRICULUM.md)
+This completes Part 5. Next, load a study feed and decide what a failed response should tell its caller. [Chapter 23 · HTTP and serialization](../23-http-and-serialization/README.md)
 
 [Back to the workshop](WORKSHOP.md) · [Back to the course](../../README.md)

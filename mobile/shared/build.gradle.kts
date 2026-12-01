@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.android.kmp.library)
 }
 
@@ -13,9 +14,11 @@ val androidLabel = layout.projectDirectory.file("src/practice/androidMain/kotlin
 val commonLabel = layout.projectDirectory.file("src/practice/commonMain/kotlin/StudyLabel.kt")
 val plannerStarter = layout.projectDirectory.file("src/starter/commonMain/kotlin/SessionPlanner.kt")
 val plannerAnswer = layout.projectDirectory.file("src/practice/commonMain/kotlin/SessionPlanner.kt")
+val feedStarter = layout.projectDirectory.file("src/starter/commonMain/kotlin/StudyFeedClient.kt")
+val feedAnswer = layout.projectDirectory.file("src/practice/commonMain/kotlin/StudyFeedClient.kt")
 val preparePractice by tasks.registering {
     group = "workshop"
-    description = "Creates missing study label and session planner practice files."
+    description = "Creates missing study label, session planner, and study feed practice files."
     doLast {
         if (!androidLabel.asFile.exists() && !commonLabel.asFile.exists()) {
             androidLabel.asFile.parentFile.mkdirs()
@@ -24,6 +27,10 @@ val preparePractice by tasks.registering {
         if (!plannerAnswer.asFile.exists()) {
             plannerAnswer.asFile.parentFile.mkdirs()
             plannerStarter.asFile.copyTo(plannerAnswer.asFile, overwrite = false)
+        }
+        if (!feedAnswer.asFile.exists()) {
+            feedAnswer.asFile.parentFile.mkdirs()
+            feedStarter.asFile.copyTo(feedAnswer.asFile, overwrite = false)
         }
     }
 }
@@ -46,10 +53,24 @@ kotlin {
     sourceSets {
         commonMain {
             kotlin.srcDir("src/$choice/commonMain/kotlin")
-            dependencies { implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0") }
+            dependencies {
+                implementation(libs.kotlinx.coroutines.core)
+                implementation(libs.ktor.client.core)
+                implementation(libs.ktor.client.content.negotiation)
+                implementation(libs.ktor.serialization.json)
+                implementation(libs.kotlinx.serialization.json)
+            }
         }
-        androidMain { kotlin.srcDir("src/$choice/androidMain/kotlin") }
-        commonTest.dependencies { implementation(kotlin("test")) }
+        androidMain {
+            kotlin.srcDir("src/$choice/androidMain/kotlin")
+            dependencies { implementation(libs.ktor.client.android) }
+        }
+        iosMain.dependencies { implementation(libs.ktor.client.darwin) }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.ktor.client.mock)
+            implementation(libs.kotlinx.coroutines.test)
+        }
     }
 }
 

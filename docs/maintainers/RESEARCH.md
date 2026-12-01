@@ -135,6 +135,12 @@ Reviewed on **21 November 2026**. The Xcode dependency invokes the mobile Gradle
 
 The receipt uses `kotlinx-coroutines-core:1.11.0`, the version already used by the Android app. A `CompletableDeferred` lets a decision arrive before or after a waiter and makes cancellation explicit across the language boundary. The Swift tests exercise the compiler-imported async call and the completion-handler form against the same Kotlin request. [CompletableDeferred](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-completable-deferred/) · [Kotlin exception translation](https://kotlinlang.org/docs/native-objc-interop.html#errors-and-exceptions) · [Chapter 21 verification](verification/ch21.md)
 
+## Chapter 23 shared HTTP client
+
+Reviewed on **1 December 2026**. Ktor 3.3.3’s release catalog uses Kotlin 2.2.21 and kotlinx.serialization 1.9.0. These pins fit the existing mobile compiler. The serialization compiler plugin follows Kotlin’s version, while the JSON runtime has its own version. [Ktor 3.3.3 release catalog](https://github.com/ktorio/ktor/blob/3.3.3/gradle/libs.versions.toml) · [Kotlin serialization](https://kotlinlang.org/docs/serialization.html)
+
+The common client negotiates JSON and configures both a request deadline and a socket inactivity timeout. The latter bounds a blocking read on the Android engine. The Android engine uses `HttpURLConnection` and Darwin uses `NSURLSession`. Common tests supply Ktor’s `MockEngine` so they can vary the response status, headers, body, and transport outcome while exercising the same request and decoder. [Ktor engines](https://ktor.io/docs/client-engines.html) · [Client content negotiation](https://ktor.io/docs/client-serialization.html) · [Timeout support by engine](https://ktor.io/docs/client-timeout.html) · [Ktor client testing](https://ktor.io/docs/client-testing.html)
+
 ## Research boundaries and next checks
 
 This research establishes the curriculum direction and initial stack. The course sequence and interview exercises are teaching recommendations. Employer-specific preparation will depend on actual role descriptions and the learner's interview feedback.

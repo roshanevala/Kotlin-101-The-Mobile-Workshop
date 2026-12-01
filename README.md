@@ -41,7 +41,7 @@ flowchart LR
 | Android · 13–15 | The Study Lab app, followed by Compose screens, ViewModel, and repositories | **13–15 available** |
 | Native iOS · 16–18 | Swift models, then a SwiftUI client with native state and concurrency | **16–18 available** |
 | Kotlin Multiplatform · 19–22 | A shared module, business rules, Swift integration, and draft ownership | **19–22 available** |
-| Data and platform features · 23–30 | Networking, saved data, offline behavior, and a native versus shared UI comparison | Planned |
+| Data and platform features · 23–30 | Networking, saved data, offline behavior, and a native versus shared UI comparison | **23 available**, 24–30 planned |
 | Quality and interview practice · 31–40 | Failure tests, profiling, an independent feature, and mock interviews | Planned |
 
 </details>
@@ -86,6 +86,7 @@ Workshop commands create a local working copy for your answers. Normal Git commi
 | [20 Shared boundaries](chapters/20-shared-boundaries/README.md) | Common interfaces, constructor injection, and `expect`/`actual` functions | A shared session planner that validates a draft before requesting a platform-generated ID |
 | [21 Swift integration](chapters/21-swift-integration/README.md) | Framework linking, Swift optionals, errors, and cancellation across Kotlin and Swift | A SwiftUI form that creates a shared plan and confirms its receipt |
 | [22 Shared presentation decisions](chapters/22-shared-presentation-decisions/README.md) | State holders, lifecycle ownership, and injecting a test double | Reopen a SwiftUI planner with its unfinished draft and compare the native and shared implementations |
+| [23 HTTP and serialization](chapters/23-http-and-serialization/README.md) | HTTP status, JSON decoding, and Ktor client engines | Load a study feed and distinguish an empty catalogue from a failed request |
 
 More chapters are coming one at a time.
 
