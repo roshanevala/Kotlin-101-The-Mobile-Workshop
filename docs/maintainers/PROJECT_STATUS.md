@@ -1,6 +1,6 @@
 # Project status
 
-Updated **1 December 2026**. Keep this file short; it records delivery state rather than session history.
+Updated **2 December 2026**. Keep this file short; it records delivery state rather than session history.
 
 ## Current stage
 
@@ -52,7 +52,7 @@ Chapter 21 links the shared Kotlin core into both SwiftUI schemes. Learners repa
 
 Chapter 22 closes Part 5 with two implementations of one planner draft. Learners repair the Swift owner and compare what the native and shared designs retain when the sheet closes or switches implementation. Both implementations and the Part 5 checkpoint are available in the published snapshot. [ch22-v1 checkpoint](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/tree/ch22-v1) · [Chapter 22 verification](verification/ch22.md)
 
-Chapter 23 opens Part 6 with a shared Ktor client. Learners repair how it interprets a study feed, maps JSON rows to lessons, and reports failed requests. The exercise uses deterministic HTTP responses on both Kotlin targets. [Chapter 23 verification](verification/ch23.md)
+Chapter 23 opens Part 6 with a shared Ktor client. Learners repair how it interprets a study feed, maps JSON rows to lessons, and reports failed requests. The published checkpoint includes the deterministic HTTP exercise for both Kotlin targets. [ch23-v1 checkpoint](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/tree/ch23-v1) · [Chapter 23 verification](verification/ch23.md)
 
 GitHub workflows check documentation and a matrix of the available Kotlin exercises, including Chapter 12's starter baseline and reference checks; see [Actions](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/actions) for hosted results. The Android workflow builds both APKs, compiles device tests, runs the 20 architecture unit checks, and lints the reference; it does not run an emulator. Chapters 24–40 remain planned. The [ch13-v1 checkpoint](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/tree/ch13-v1) pins the original View-based starter and reference. The [ch14-v2 checkpoint](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/tree/ch14-v2) pins the Compose starter and reference. The [ch15-v1 checkpoint](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/tree/ch15-v1) pins the architecture starter and reference. Each immutable source snapshot includes both build variants. The published [ch17-v2 checkpoint](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/tree/ch17-v2) pins the native iOS starter/reference schemes, including the hosted-compiler compatibility correction; `ch17-v1` remains immutable. The separate Swift workflow checks the Chapter 16 starter, reference in both optimization modes, and examples; its [first hosted run passed](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/actions/runs/43851046977). The iOS workflow compiles both variants and their test bundles and runs model checks. The [Chapter 17 hosted run passed](https://github.com/roshanevala/Kotlin-101-The-Mobile-Workshop/actions/runs/44116383241) on Xcode 26.6/Swift 6.3.3. Simulator UI execution remains locally verified.
 
